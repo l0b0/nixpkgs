@@ -76,6 +76,10 @@ in
   options = {
 
     programs.ssh = {
+      enable = lib.mkEnableOption "SSH client" // {
+        default = true;
+        example = false;
+      };
 
       enableAskPassword = lib.mkOption {
         type = lib.types.bool;
@@ -416,7 +420,7 @@ in
 
   };
 
-  config = {
+  config = lib.mkIf cfg.enable {
 
     programs.ssh.setXAuthLocation = lib.mkDefault (
       config.services.xserver.enable
