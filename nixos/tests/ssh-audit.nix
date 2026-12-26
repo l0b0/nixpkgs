@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   sshKeys = import (pkgs.path + "/nixos/tests/ssh-keys.nix") pkgs;
   sshUsername = "any-user";
