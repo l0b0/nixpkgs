@@ -75,8 +75,7 @@ in
     ${clientName}.wait_for_unit("network-online.target")
 
     # Set up trusted private key
-    ${clientName}.succeed("cat ${sshKeys.snakeOilPrivateKey} > privkey.snakeoil")
-    ${clientName}.succeed("chmod 600 privkey.snakeoil")
+    ${clientName}.succeed("install --mode=600 ${sshKeys.snakeOilPrivateKey} privkey.snakeoil")
 
     # Fail fast and disable interactivity
     ssh_options = "-o BatchMode=yes -o ConnectTimeout=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
