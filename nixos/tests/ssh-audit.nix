@@ -11,9 +11,7 @@ in
 
   nodes = {
     "${serverName}" = {
-      networking.firewall.allowedTCPPorts = [
-        sshAuditPort
-      ];
+      networking.firewall.enable = false; # Avoid "nf_conntrack: table full, dropping packet"
       services.openssh.enable = true;
       users.users."${sshUsername}" = {
         isNormalUser = true;
