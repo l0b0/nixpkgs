@@ -76,7 +76,7 @@ in
     ${clientName}.succeed("install --mode=600 ${sshKeys.snakeOilPrivateKey} privkey.snakeoil")
 
     # Fail fast and disable interactivity
-    ssh_options = "-o BatchMode=yes -o ConnectTimeout=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+    ssh_options = "-o BatchMode=yes -o ConnectTimeout=1 -o StrictHostKeyChecking=no"
 
     # Should deny root user
     ${clientName}.fail(f"ssh {ssh_options} root@${serverName} true")
