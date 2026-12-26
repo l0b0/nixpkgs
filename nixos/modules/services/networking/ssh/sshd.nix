@@ -372,22 +372,8 @@ in
         type = lib.types.listOf lib.types.attrs;
         default = [
           {
-            type = "rsa";
-            bits = 4096;
-            path = "/etc/ssh/ssh_host_rsa_key";
-          }
-          {
-            type = "ed25519";
-            path = "/etc/ssh/ssh_host_ed25519_key";
-          }
-          {
             type = "mldsa44-ed25519";
             path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
-          }
-          {
-            type = "ecdsa";
-            bits = 384;
-            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
           }
         ];
         example = [
@@ -396,6 +382,11 @@ in
             bits = 4096;
             path = "/etc/ssh/ssh_host_rsa_key";
             openSSHFormat = true;
+          }
+          {
+            type = "ecdsa";
+            bits = 384;
+            path = "/etc/ssh/ssh_host_ecdsa_nistp384_key";
           }
           {
             type = "ed25519";
@@ -596,24 +587,20 @@ in
                 default =
                   if config.services.openssh.enableRecommendedAlgorithms then
                     [
+                      "mlkem768nistp256-sha256"
                       "mlkem768x25519-sha256"
                       "sntrup761x25519-sha512"
                       "sntrup761x25519-sha512@openssh.com"
-                      "curve25519-sha256"
-                      "curve25519-sha256@libssh.org"
-                      "diffie-hellman-group-exchange-sha256"
                     ]
                   else
                     null;
-                defaultText = ''
+                defaultText = lib.literalExpression ''
                   if config.services.openssh.enableRecommendedAlgorithms then
                     [
+                      "mlkem768nistp256-sha256"
                       "mlkem768x25519-sha256"
                       "sntrup761x25519-sha512"
                       "sntrup761x25519-sha512@openssh.com"
-                      "curve25519-sha256"
-                      "curve25519-sha256@libssh.org"
-                      "diffie-hellman-group-exchange-sha256"
                     ]
                   else
                     null;
