@@ -54,7 +54,7 @@ in
     # Should pass SSH client audit
     service_name = "ssh-audit.service"
     ${serverName}.succeed(f"systemd-run --unit={service_name} ${pkgs.ssh-audit}/bin/ssh-audit --client-audit")
-    ${clientName}.sleep(timedelta(seconds=5)) # We can't use wait_for_open_port because ssh-audit exits as soon as anything talks to it
+    ${clientName}.sleep(timedelta(seconds=30)) # We can't use wait_for_open_port because ssh-audit exits as soon as anything talks to it
     ${clientName}.execute(
         f"ssh {ssh_options} -i privkey.snakeoil ${sshUsername}@${serverName} true",
         check_return=False,
