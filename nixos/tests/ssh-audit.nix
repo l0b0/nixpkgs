@@ -61,6 +61,8 @@ in
   };
 
   testScript = ''
+    from datetime import timedelta
+
     start_all()
 
     ${serverName}.wait_for_open_port(22)
@@ -90,11 +92,11 @@ in
     # Should pass SSH client audit
     service_name = "ssh-audit.service"
     ${serverName}.succeed(f"systemd-run --unit={service_name} ${pkgs.ssh-audit}/bin/ssh-audit --client-audit --port=${toString sshAuditPort}")
-    ${clientName}.sleep(5) # We can't use wait_for_open_port because ssh-audit exits as soon as anything talks to it
+    ${clientName}.sleep(timedelta(seconds=5)) # We can't use wait_for_open_port because ssh-audit exits as soon as anything talks to it
     ${clientName}.execute(
         f"ssh {ssh_options} -i privkey.snakeoil -p ${toString sshAuditPort} ${sshUsername}@${serverName} true",
         check_return=False,
-        timeout=10
+        timeout=timedelta(seconds=10),
     )
     ${serverName}.succeed(f"exit $(systemctl show --property=ExecMainStatus --value {service_name})")
   '';
